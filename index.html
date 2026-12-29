@@ -132,6 +132,140 @@ html.real .bar{display:none}
 .toast.ok{background:#e9ffe9;color:#164a1f}
 .toast.bad{background:#ffe3df;color:#7a1a10}
 
+
+/* realistic feeds */
+#app{overflow:hidden}
+#app .ah{flex-wrap:nowrap;min-height:44px}
+#app .feed{grid-auto-rows:max-content}
+#app .ah b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .ah .hs{display:grid;line-height:1.15;min-width:0}#app .ah .hs small{font-size:12px;color:#8a8092;font-weight:400}
+#app .ah .wm{font-size:24px;font-weight:700;font-style:italic;letter-spacing:-.5px}
+#app .ah .bk{font-size:28px;line-height:1;margin-right:-2px;opacity:.8}
+#app.dk{background:#000;color:#fff}#app.dk .ah{border-color:#ffffff1c;background:#000}
+#app.dk .ex{background:#ffffff26;color:#fffc}
+#scr:has(#app.dk:not([hidden])) .bar{color:#fff}#scr:has(#app.dk:not([hidden])) .bat{border-color:#fff}#scr:has(#app.dk:not([hidden])) .bat i{background:#fff}
+.ico{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.pic{position:relative;overflow:hidden;background:#ddd;width:100%}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pic.meme{display:grid;place-items:center;padding:12%;color:#fff;font:800 clamp(18px,5.4vw,26px)/1.2 Sora,system-ui,sans-serif;text-align:center;text-shadow:0 2px 0 #000}
+.pic.meme span{position:relative}
+.hb{position:absolute;z-index:5;font-size:84px;pointer-events:none;transform:translate(-50%,-50%);animation:hb .8s ease-out forwards;filter:drop-shadow(0 4px 10px #0006)}
+@keyframes hb{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.av{flex:none}.av.lg{width:44px;height:44px;font-size:17px}
+.mu{color:#8a8092}.sm{font-size:12px}
+.dots{margin-left:auto;color:#8a8092;font-weight:700;letter-spacing:1px}
+/* instagram */
+#app.L-ig .feed{padding:0 0 90px;gap:14px}
+.stories{display:flex;gap:12px;overflow:hidden;padding:12px 12px 10px;border-bottom:1px solid #eee}
+.stories span{display:grid;justify-items:center;gap:4px;font-size:11px;width:64px;flex:none}
+.stories i{width:60px;height:60px;border-radius:50%;padding:2.5px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#feda75)}
+.stories i b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;color:#fff;font-size:20px;font-style:normal}
+.stories span:first-child i{background:#ddd}
+.ig .who{display:flex;align-items:center;gap:9px;padding:0 12px 9px;font-size:14px}
+.ig .who small{display:block;font-size:11px;color:#8a8092;font-weight:400}
+.ig .pic{aspect-ratio:4/5}
+.ig .acts{display:flex;gap:15px;padding:10px 12px 6px}.ig .acts .sp{flex:1}
+.ig .tx{padding:2px 12px;font-size:14px;line-height:1.35}
+/* reels / tiktok / snap */
+#app.L-reel .ah,#app.L-snap .ah{position:absolute;left:0;right:0;top:0;z-index:2;background:linear-gradient(#000a,transparent);border:0}
+#app.L-reel .feed,#app.L-snap .feed{display:block;container-type:size;padding:0;scrollbar-width:none}
+.rl{position:relative;height:100cqh;overflow:hidden;background:#000}
+.rl>.pic{position:absolute;inset:0;height:100%}
+.rl::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000c);pointer-events:none}
+.rside{position:absolute;right:10px;bottom:calc(120px + env(safe-area-inset-bottom,0px));z-index:2;display:grid;gap:16px;justify-items:center;font-size:12px;font-weight:600;text-shadow:0 1px 3px #0008}
+.rside span{display:grid;justify-items:center;gap:2px}.rside .ico{width:32px;height:32px;fill:#fff;stroke:none}
+.rside .ico.o{fill:none;stroke:#fff}
+.rbot{position:absolute;left:14px;right:80px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:2;display:grid;gap:5px;font-size:14px;text-shadow:0 1px 3px #0009}
+.rbot p{margin:0;font-size:14px}.rbot small{font-size:13px;opacity:.9}
+.tabs{display:flex;gap:16px;margin:0 auto;font-size:16px;font-weight:600}.tabs span{opacity:.6}.tabs b{border-bottom:2px solid #fff;padding-bottom:3px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:#fff;animation:prog 3.2s linear forwards;opacity:.85}
+@keyframes prog{from{width:0}to{width:100%}}
+.sbar{position:absolute;left:12px;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:2;border:1.5px solid #fff9;border-radius:22px;padding:11px 16px;font-size:14px;color:#fffc}
+.snt{position:absolute;left:12px;top:calc(112px + env(safe-area-inset-top,0px));z-index:2;display:flex;align-items:center;gap:8px;font-size:14px;text-shadow:0 1px 3px #0009}
+html.real .snt{top:calc(72px + env(safe-area-inset-top,0px))}
+/* youtube */
+#app.L-yt .feed{padding:0 0 90px;gap:18px}
+.chips{display:flex;gap:8px;overflow:hidden;padding:10px 12px 0}.chips span{flex:none;background:#f0f0f0;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:500}.chips span:first-child{background:#17121c;color:#fff}
+.yt .th{position:relative}.yt .pic{aspect-ratio:16/9}
+.yt .dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:12px;font-weight:600;border-radius:4px;padding:1px 5px}
+.ym{display:flex;gap:11px;padding:10px 12px 0;align-items:flex-start}.ym>div{display:grid;gap:3px;flex:1}.ym b{font-size:15px;line-height:1.3}.ym small{font-size:12.5px;color:#6b6472}
+/* x */
+#app.L-tw .feed{padding:0 0 90px;gap:0}
+.xtabs{display:flex;border-bottom:1px solid #eee;font-size:15px}.xtabs span{flex:1;text-align:center;padding:12px 0;color:#8a8092}.xtabs b{flex:1;text-align:center;padding:12px 0;box-shadow:inset 0 -3px 0 var(--c)}
+.tw{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee}.tw>div{flex:1;display:grid;gap:6px;min-width:0}
+.tw .tn{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tw p{margin:0;font-size:15px;line-height:1.35}
+.tw .pic{aspect-ratio:16/10;border-radius:14px;border:1px solid #eee}
+.tact{display:flex;justify-content:space-between;color:#6b6472;font-size:13px;padding-right:12px}.tact span{display:flex;align-items:center;gap:4px}.tact .ico{width:17px;height:17px}
+/* reddit */
+#app.L-rd .feed{padding:0 0 90px;gap:8px;background:#eceaee}
+.rd{background:#fff;padding:12px;display:grid;gap:8px}.rh{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.join{margin-left:auto;background:var(--c);color:#fff;border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700}
+.rd .rt{font-size:16px;line-height:1.3}.rd .pic{aspect-ratio:4/3;border-radius:12px}
+.ract{display:flex;gap:8px;font-size:13px;font-weight:600;color:#4d4655}.ract span{display:flex;align-items:center;gap:4px;background:#f2f0f4;border-radius:16px;padding:5px 10px}.ract .ico{width:16px;height:16px}
+/* linkedin */
+#app.L-li .feed{padding:0 0 90px;gap:8px;background:#efedf0}
+.li{background:#fff;padding:12px 0 4px;display:grid;gap:8px}.li .who{display:flex;gap:9px;align-items:flex-start;padding:0 12px;font-size:14px}.li .who>div{display:grid;flex:1}.li .who small{font-size:12px;color:#6b6472}
+.li .join{background:none;color:var(--c);font-size:14px;padding:0}
+.li p{margin:0;padding:0 12px;font-size:14.5px;line-height:1.4}.li .pic{aspect-ratio:1.4}
+.lre{padding:0 12px;font-size:12.5px;color:#6b6472}.lact{display:flex;justify-content:space-around;border-top:1px solid #eee;padding:8px 0 4px;font-size:12.5px;color:#4d4655;font-weight:600}
+/* pinterest */
+#app.L-pin .feed{display:block;column-count:2;column-gap:8px;padding:10px 8px 90px}
+.pn{break-inside:avoid;margin-bottom:12px;display:grid;gap:5px}.pn .pic{border-radius:16px}.pn small{font-size:12.5px;padding:0 4px;line-height:1.3}
+/* netflix + spotify rows */
+#app.L-nf .feed,#app.L-sp .feed{padding:0 0 90px;gap:22px}
+#app.L-sp{background:linear-gradient(#1c3a2a,#121212 40%)}#app.L-sp .ah{background:transparent}
+.hero{position:relative}.hero .pic{aspect-ratio:3/3.6}.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000)}
+.hero>div{position:absolute;left:0;right:0;bottom:14px;z-index:1;display:grid;justify-items:center;gap:10px;text-align:center}
+.hero h4{margin:0;font:800 30px/1 Sora,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.hero small{font-size:12.5px;opacity:.85}.hero .hb2{display:flex;gap:10px}.hero .hb2 span{background:#fff;color:#000;border-radius:6px;padding:8px 22px;font-weight:700;font-size:15px}.hero .hb2 span+span{background:#fff3;color:#fff}
+.nr{display:grid;gap:8px}.nr>b{padding:0 12px;font-size:17px}.rw{display:flex;gap:8px;overflow:hidden;padding:0 12px}
+.po{position:relative;flex:none;width:31%;border-radius:6px;overflow:hidden}.po .pic{aspect-ratio:2/3}
+.po b{position:absolute;left:6px;right:6px;bottom:10px;font:800 13px/1.1 Sora,system-ui,sans-serif;text-transform:uppercase;text-shadow:0 1px 4px #000}
+.po i{position:absolute;left:0;bottom:0;height:3px;background:#e50914}
+.po em{position:absolute;left:6px;top:4px;font:900 28px/1 Sora,sans-serif;font-style:normal;color:#000;-webkit-text-stroke:1.5px #fff}
+.sq{flex:none;width:38%;display:grid;gap:6px}.sq .pic{aspect-ratio:1;border-radius:6px}.sq small{font-size:12.5px;color:#b3b3b3;line-height:1.3}.sq small b{display:block;color:#fff;font-size:13.5px}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}.qg span{display:flex;align-items:center;gap:8px;background:#ffffff1a;border-radius:6px;overflow:hidden;font-size:13px;font-weight:700;height:52px}.qg .pic{width:52px;height:52px;flex:none}
+.hl{padding:4px 12px 0;font:800 24px Sora,system-ui,sans-serif}
+.np{position:absolute;left:8px;right:8px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;align-items:center;gap:10px;background:#3b2a52;border-radius:8px;padding:7px;font-size:13px}
+.np .pic{width:40px;height:40px;border-radius:4px;flex:none}.np div{display:grid;flex:1}.np small{opacity:.7}
+/* chat */
+#app.L-chat .feed{gap:6px;padding:12px 10px 100px;background:#efe7dd}
+#app.L-chat.dk .feed{background:#313338}#app.L-chat.dk .msg{background:none;padding:2px 4px}
+#app.L-chat.tg .feed{background:linear-gradient(160deg,#9ec7a4,#d7e4a8)}
+.day{justify-self:center;background:#fffd;border-radius:8px;padding:4px 12px;font-size:12px;color:#5f566a}
+.msg{justify-self:start;max-width:82%;background:#fff;border-radius:4px 14px 14px 14px;padding:6px 10px 5px;display:grid;gap:2px;font-size:15px;box-shadow:0 1px 0 #0001;animation:mi .25s}
+.msg b{font-size:13px}.msg small{justify-self:end;font-size:11px;color:#8a8092}
+.msg .pic{width:220px;max-width:100%;aspect-ratio:1;border-radius:8px}
+.msg .vn{display:flex;align-items:center;gap:8px;color:#5f566a}.msg .vn i{width:130px;height:18px;background:repeating-linear-gradient(90deg,#8a8092 0 2px,transparent 2px 5px);mask:linear-gradient(transparent 30%,#000 30% 70%,transparent 70%);opacity:.7}
+@keyframes mi{from{transform:translateY(10px);opacity:0}}
+.typing{color:var(--c)!important}
+/* live */
+#apTop:empty{display:none}
+.stream{position:relative;background:#000}.stream .pic{aspect-ratio:16/9}
+.stream .lv{position:absolute;left:8px;top:8px;background:#e91916;color:#fff;font-size:12px;font-weight:800;border-radius:4px;padding:2px 6px}
+.stream .vw{position:absolute;left:62px;top:8px;background:#000a;color:#fff;font-size:12px;border-radius:4px;padding:2px 6px}
+.stinfo{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #ffffff1c;font-size:14px}.stinfo>div{display:grid}.stinfo small{color:#adadb8;font-size:12px}
+.stinfo .join{background:#9146ff}
+#app.L-live .feed{gap:5px;padding:10px 12px 100px;background:#18181b}
+.lc{font-size:14px;line-height:1.35;animation:mi .2s;color:#efeff1}
+/* game */
+#app.L-game{background:linear-gradient(#2a1858,#120a2e)}#app.L-game .ah{background:transparent}
+#app.L-game .feed{gap:12px}
+.cur{display:flex;justify-content:space-around;background:#ffffff14;border-radius:14px;padding:10px;font-weight:800;font-size:15px}
+.gc{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 4px 0 #0005}
+.gc .ge{font-size:40px}.gc>div{flex:1;display:grid;gap:2px}.gc b{font-size:16px}.gc small{font-size:12.5px;opacity:.85}
+.gc em{font-style:normal;background:#ffd84a;color:#3a2600;font-weight:800;border-radius:12px;padding:9px 14px;box-shadow:0 3px 0 #b8860b;font-size:14px}
+/* shop */
+#app.L-shop .feed{grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:10px 8px;padding:10px 8px 90px;background:#f5f4f6}
+.bn{grid-column:1/-1;border-radius:12px;padding:14px;background:linear-gradient(120deg,var(--c),#ff2d55);color:#fff;display:grid;gap:4px}.bn b{font-size:18px}.bn span{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+.pr{background:#fff;border-radius:10px;display:grid;gap:3px;padding-bottom:8px;font-size:13px}
+.pr .pim{position:relative;border-radius:10px 10px 0 0;overflow:hidden}.pr .pic{aspect-ratio:1}
+.pr .bd{position:absolute;left:6px;top:6px;background:#ff2d55;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px}
+.pr .fv{position:absolute;right:6px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;color:#8a8092}
+.pr>small,.pr>div:not(.pim),.pr>b{padding:0 8px}.pr .st{color:#f5a623;font-size:11.5px}.pr .st span{color:#8a8092}
+.pr .pz{font-size:16px;color:var(--c)}.pr s{color:#a59bad;font-size:12px;font-weight:400;margin-left:4px}
+.pr .cnt{font-size:11.5px;color:#d12c2c;font-weight:700}
+
 /* app trap */
 #app{position:absolute;inset:0;z-index:20;background:#fff;color:#17121c;display:flex;flex-direction:column}
 .ah{display:flex;align-items:center;gap:10px;padding:calc(52px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid #eee}
@@ -284,7 +418,8 @@ html.real .ex.p0{top:calc(64px + env(safe-area-inset-top,0px))}
     </section>
 
     <div id="app" hidden>
-      <div class="ah"><span class="tile sm" id="apTile"></span><b id="apName"></b><span class="drain" id="apDrain"></span></div>
+      <div class="ah" id="apHd"></div>
+      <div id="apTop"></div>
       <div class="feed" id="feed"></div>
       <button class="ex p0" id="ex" type="button">Çık</button>
       <div class="sheet" id="sheet" hidden><div class="sh"><b id="shT"></b><p id="shP"></p><div class="sb" id="sb"></div></div></div>
@@ -483,15 +618,109 @@ function resolve(o,how,dir){
   }
   updHud();
 }
-function post(a){
-  const f=friend(),vid=a.k==='v';
-  return `<div class="pt"><div class="who"><span class="av" style="--c:${a.c}">${esc(f[0]||'?')}</span><b>${esc(f)}</b></div><div class="img${vid?' vid':''}" style="--c:${a.c}"></div><p>${esc(rnd(CAP))}</p><small>♥ ${ri(120,9800).toLocaleString('tr-TR')} · ${ri(4,400)} yorum</small></div>`;
-}
+const L_OF={ig:'ig',pi:'pin',x:'tw',rd:'rd',lk:'li',sc:'snap',tt:'reel',yt:'yt',nf:'nf',tw:'live',wa:'chat',tg:'chat',dc:'chat',sp:'sp',gm:'game',ty:'shop'};
+const DARK={reel:1,snap:1,nf:1,live:1,sp:1,game:1};
+const IC={
+ heart:'<path d="M12 20.5s-7.6-4.6-9.4-9.2C1.3 7.9 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.6 3.4 4.3 6.8-1.8 4.6-9.4 9.2-9.4 9.2z"/>',
+ com:'<path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.4l1.4-4.5a8.4 8.4 0 1 1 15.6-4.3z"/>',
+ send:'<path d="M21.5 3.5 2.8 10.4l7.4 3.2 3.3 7.4z"/><path d="M21.5 3.5 10.2 13.6"/>',
+ book:'<path d="M6 3.5h12v17l-6-4.6-6 4.6z"/>',
+ rt:'<path d="M7 7h10.5v6M17.5 17H7v-6"/><path d="m14.5 4 3 3-3 3M9.5 20l-3-3 3-3"/>',
+ bar:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V4"/>'};
+const ico=(k,c)=>`<svg class="ico${c?' '+c:''}" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const AVC=['#e17055','#00b894','#0984e3','#6c5ce7','#fd79a8','#fdcb6e','#e84393','#00cec9','#2d3436','#d63031'];
+const HND=['kampus.itiraf','istanbul.lezzetleri','gunbatimi.tr','kedi.gunlugu','sinav.haftasi','mizah.deposu','gezgin.ayse','kahve.molasi','burak.fit','sokak.modasi','minik.patiler','tarif.defteri','gece.kusu','lofi.oda'];
+const TRC={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'};
+const hnd=f=>f.toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>TRC[c]).replace(/[^a-z0-9]/g,'')+rnd(['','_','.'+ri(1,99),ri(10,99)]);
+function who(){if(Math.random()<.5){const n=friend();return{n,h:hnd(n),c:rnd(AVC)}}const h=rnd(HND);return{n:h.replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),h,c:rnd(AVC)}}
+const av=(w,cl)=>`<span class="av${cl?' '+cl:''}" style="--c:${w.c}">${esc((w.n[0]||'?').toLocaleUpperCase('tr'))}</span>`;
+const num=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mn':n>=1e4?Math.round(n/1e3)+' B':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' B':String(n);
+const SKY=[['#ffb36b','#ff6f91','#5b3b8c'],['#8fd3ff','#cfefff','#fdf6e3'],['#ffd89b','#f6a07a','#7b5ea7'],['#a1c4fd','#c2e9fb','#f6d365'],['#43cea2','#a8e6cf','#185a9d']];
+const EMO=['🍜','🍰','☕','🍕','🐶','🐱','🌸','🏖️','🎧','📚','🍔','🥐','🐕','⚽','🎸','🧋','🌮','🐈','🍓','🌻','🎮','🛹','📸','🍩'];
+const BGS=['#ffe3d3','#dff3e4','#e3e8ff','#fff1c9','#f5dcff','#d9f4ff','#ffd6e0','#e8f5c8'];
+const MEME=['POV: "5 dk daha" dedin, saat 03:00','Final haftası vs. ben','Bir tane daha izleyip yatacağım (yalan)','Annem: telefonu bırak.\nBen: tamam\nYine ben:','Sınav yarın.\nBen: yeni bir hobi buldum','Ekran süren: 9 sa 41 dk\nSen: idare eder','Hoca: slaytları okuyun\nBen: keşfeti okuyorum'];
+let gid=0;
+function pic(k,st){k=k||rnd(['sun','mt','city','emo','emo','emo','meme','sun']);st=st?` style="${st}"`:'';const i='pg'+(++gid);
+ if(k==='meme')return `<div class="pic meme" style="${st?st.slice(8,-1)+';':''}background:linear-gradient(160deg,${rnd(['#2b2236','#3a1f2b','#1f2b3a','#203a2b'])},#000)"><span>${esc(rnd(MEME)).replace(/\n/g,'<br>')}</span></div>`;
+ if(k==='emo'||k.startsWith('prod')){const pr=k.startsWith('prod');return `<div class="pic" style="background:${rnd(BGS)};${st?st.slice(8,-1):''}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><circle cx="50" cy="52" r="30" fill="#fff" opacity=".55"/><text x="50" y="56" font-size="${pr?40:46}" text-anchor="middle" dominant-baseline="middle">${pr?k.slice(5):rnd(EMO)}</text></svg></div>`}
+ const p=k==='city'?['#0b1030','#2a2060','#ff8a5c']:rnd(SKY);
+ let g=`<defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset=".62" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${i})"/>`;
+ if(k==='sun'){g+=`<circle cx="${ri(30,70)}" cy="58" r="${ri(10,16)}" fill="#fff3c4" opacity=".95"/><rect y="62" width="100" height="38" fill="#2b3f6b" opacity=".85"/>`+[66,72,79,87].map(y=>`<rect x="${ri(25,45)}" y="${y}" width="${ri(10,30)}" height="1.3" fill="#fff3c4" opacity=".5"/>`).join('')}
+ if(k==='mt')g+=`<circle cx="${ri(15,40)}" cy="22" r="7" fill="#fffb"/><polygon points="0,80 28,40 50,70 70,30 100,72 100,100 0,100" fill="#3d4f6e"/><polygon points="70,30 77,40 72,38 68,41 65,40" fill="#fff"/><polygon points="0,92 35,64 60,86 100,68 100,100 0,100" fill="#22324a"/>`;
+ if(k==='city'){g+=`<circle cx="78" cy="20" r="5" fill="#fff6d8"/>`;let x=-2;while(x<100){const w=ri(9,16),h=ri(26,62),y=100-h;g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#12152a"/>`;for(let yy=y+4;yy<96;yy+=6)for(let xx=x+2;xx<x+w-2;xx+=4)if(Math.random()<.32)g+=`<rect x="${xx}" y="${yy}" width="2" height="2.6" fill="#ffd27a" opacity=".85"/>`;x+=w+1}}
+ return `<div class="pic"${st}><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${g}</svg></div>`}
+const ago=()=>rnd([ri(2,59)+' dk',ri(1,23)+' sa',ri(1,6)+' g']);
+const CAPS={
+ ig:['Pazar kahvaltısı ☕','Bu manzaraya uyanmak 🌅','Final haftası başladı, dua edin 😩','Kim demiş kediler sevmez diye 🐱','Kaydet, sonra lazım olur 📌','Hafta sonu kaçamağı ✨','Bu tarifi denemeyen kalmasın 🍝','Kampüste bugün 🍂','Gece 1 ve hâlâ buradayız 🌙'],
+ reel:['POV: sınavdan 1 saat önce konuya başlıyorsun 😭 #öğrenci','Sonuna kadar izle 😳 #keşfet','Bunu bilmeyen kalmasın #fyp','3. kısım geldi! 👇 #seri','Bu ses neden bu kadar bağımlılık yapıyor 🎧','Kimse bunu konuşmuyor ama… #gündem','Bir tane daha, sonra bırakırsın 🙃'],
+ tw:['Kimse bana final haftasının bu kadar uzun süreceğini söylemedi','5 dakika bakıp bırakacaktım, 2 saat oldu','bugünün en iyi haberi: kantinde simit kalmış','Ekran sürem haftalık 41 saat. Konuşmayalım.','Bu thread hayatınızı değiştirecek 🧵👇','Hocam slaytları yükler misiniz lütfen 🙏','gece 1de tavana bakıp "yarın erken kalkarım" diyen ben','kahve olmadan bu dönemi bitiremezdim, kahveye teşekkürler'],
+ rd:['Telefonu bırakmak için ne yapıyorsunuz?','Bugün kampüste gördüğüm şey','Final haftası hayatta kalma rehberi','Bu kedinin ifadesine bakın','Size hayatınızı değiştiren uygulamayı söyleyin','Gece 3te uyuyamayanlar burada mı?','İlk maaşımla aldığım şey'],
+ yt:['10 dakikada tüm dönemi özetledim','Bunu yapmayı bırakın! (izlemeden geçmeyin)','24 saat boyunca telefonsuz yaşadım','En komik anlar #47','Gece çalışma müziği 📚 3 saat lofi','Kimse bunu bilmiyor…','Bir haftada yeni dil öğrenmeye çalıştım'],
+ li:['Yeni bir pozisyona başladığımı duyurmaktan mutluluk duyuyorum! 🎉','5 yılda öğrendiğim 7 ders 👇','Staj başvuruları açıldı, linki yorumlara bırakıyorum.','Bugün başarısızlığı konuşalım.','Sabah 5te kalkmak hayatımı nasıl değiştirdi?'],
+ pin:['Minimal oda fikirleri','Kolay akşam yemeği','Kış kombinleri','Çalışma masası ilhamı','Ev yapımı kurabiye','Duvar dekoru']};
+const CH=['Kampüs Günlüğü','Lofi Gece','Bilim Kafası','Günlük Vlog','Mizah TV','Oyun Odası'];
+const SUBS=['r/Turkey','r/AskReddit','r/memes','r/kedi','r/ogrenciler','r/istanbul'];
+const SHOWS=['Son Durak','Gece Vardiyası','Kayıp Yaz','Kod Adı Mavi','Kampüs','Sessiz Şehir','Dönüş','Yarım Kalan','Karanlık Oda','Sahil Yolu'];
+const NROW=['İzlemeye devam et','Senin için seçtiklerimiz',"Türkiye'de bugün ilk 10",'Gece yarısı gerilimi','Bir bölüm daha?','Çünkü Kayıp Yaz izledin'];
+const PL=['Günlük Karışım 1','Gece Çalışma','Keşif Haftalık','Odaklan','Yağmurlu Günler','Yolculuk','Radar','Uyumadan Önce'];
+const SROW=['Senin için','Son çalınanlar','Gece karışımları','Bugünün popülerleri'];
+const ART=['Mavi Sokak','Gece Treni','Yaz Sonu','Kuzey','Ece & Deniz','Lunapark'];
+const CHAT=['hocanın attığı maili gördünüz mü','haha 😂😂😂','ben de geliyorum','biri notları atabilir mi','yarın kaçta buluşuyoruz','bunu görmeniz lazım','?','tamam tamam','kim uyanık','acil bi bakar mısınız','ödev kaçta teslimdi','👍','sınav salonu değişmiş','gece 1 oldu hâlâ konuşuyoruz','az önce attığım videoya bakın','bir dakika','😭😭','şaka mı bu'];
+const LIVE=['GG','KEKW','😂😂😂','bu ne ya','ilk!','selam herkese','abone oldum 💜','son el mi?','💜💜💜','yayın çok iyi','hahahaha','EZ','biri link atsın','POG','bir el daha!!'];
+const GAMEC=[['🎁','Günlük sandık hazır','Açmadan çıkarsan ödül kaybolur','Aç'],['🔥','Seri: 7 gün','Bugün oynamazsan seri sıfırlanır','Oyna'],['⚡','Enerjin doldu','5/5 · Hemen kullan','Oyna'],['🏆','{f} rekorunu geçti','Fark sadece 120 puan','Geri al'],['🎡','Ücretsiz çevirme','Bitmesine 04:59','Çevir'],['💎','Sadece bugün: 3x ödül','Sınırlı etkinlik · 1 sa 12 dk','Topla'],['🃏','Bir el daha?','Bir sonraki el şanslı olabilir','Oyna']];
+const GG=[['#ff6b6b','#c0392b'],['#6c5ce7','#341f97'],['#00b894','#006b56'],['#fd9644','#c0392b'],['#45aaf2','#2d3a9e']];
+const PROD=[['Kablosuz kulaklık','🎧'],['Oversize sweatshirt','👕'],['Termos bardak','🥤'],['Spor ayakkabı','👟'],['Masa lambası','💡'],['Telefon kılıfı','📱'],['Sırt çantası','🎒'],['Akıllı saat','⌚'],['Güneş gözlüğü','🕶️'],['Mini hoparlör','🔊']];
+const clkT=()=>$('clk').textContent;
+function hdr(a,L){const D='<span class="drain" id="apDrain"></span>',T=`<span class="tile sm" style="--c:${a.c};color:${a.t||'#fff'}">${esc(a.n[0])}</span>`;
+ if(L==='ig')return `<b class="wm">${esc(a.n)}</b>${D}`;
+ if(L==='reel')return `<span class="tabs"><span>Takip</span><b>Sana Özel</b></span>${D}<i class="prog" id="apProg"></i>`;
+ if(L==='snap')return `${T}<b>Hikâyeler</b>${D}<i class="prog" id="apProg"></i>`;
+ if(L==='chat'){const n={wa:'Sınıf grubu 🎓',tg:'Kampüs Duyuru',dc:'# genel'}[a.id]||'Grup';return `<span class="bk">‹</span>${av({n,c:a.c})}<span class="hs"><b>${esc(n)}</b><small id="apSub">${esc(friend())}, ${esc(friend())} ve ${ri(12,40)} kişi</small></span>${D}`}
+ if(L==='sp')return `${av({n:($('nick').value||'S'),c:'#ff9f43'})}<b>Tümü · Müzik · Podcast</b>${D}`;
+ return `${T}<b>${esc(a.n)}</b>${D}`}
+function intro(a,L){
+ if(L==='ig')return `<div class="stories">${['Hikâyen',...Array.from({length:7},()=>who().h)].map((n,i)=>`<span><i><b style="background:${i?rnd(AVC):'#bbb'}">${i?esc(n[0].toLocaleUpperCase('tr')):'+'}</b></i>${esc(n.slice(0,10))}</span>`).join('')}</div>`;
+ if(L==='yt')return `<div class="chips">${['Tümü','Müzik','Oyun','Canlı','Komedi','Vlog'].map(c=>`<span>${c}</span>`).join('')}</div>`;
+ if(L==='tw')return `<div class="xtabs"><b>Sana özel</b><span>Takip edilenler</span></div>`;
+ if(L==='nf')return `<div class="hero">${pic(rnd(['city','mt']))}<div><small>DİZİ · Yeni sezon</small><h4>${esc(rnd(SHOWS))}</h4><small>Gerilim · Gizem · Bağımlılık yapar</small><div class="hb2"><span>▶ Oynat</span><span>+ Listem</span></div></div></div>`;
+ if(L==='sp')return `<div class="hl">İyi geceler${$('nick').value?', '+esc($('nick').value):''}</div><div class="qg">${PL.slice(0,6).map(p=>`<span>${pic()}${esc(p)}</span>`).join('')}</div>`;
+ if(L==='chat')return `<div class="day">Bugün</div>`;
+ if(L==='game')return `<div class="cur"><span>🪙 ${ri(8,40)}.${ri(100,999)}</span><span>💎 ${ri(12,90)}</span><span>⚡ 5/5</span></div>`;
+ if(L==='shop')return `<div class="bn"><b>Gece yarısı indirimi 🔥</b><small>Sepette ek %20 · sadece bu gece</small><span id="shopT">01:59:59</span></div>`;
+ return ''}
+function post(a){const L=L_OF[a.id]||'ig',w=who();
+ switch(L){
+ case 'ig':{const sp=Math.random()<.18;return `<article class="ig"><div class="who">${av(w)}<span><b>${esc(w.h)}</b>${sp?'<small>Sponsorlu</small>':''}</span><span class="dots">•••</span></div>${pic()}<div class="acts">${ico('heart')}${ico('com')}${ico('send')}<span class="sp"></span>${ico('book')}</div><div class="tx"><b>${num(ri(120,98000))} beğenme</b></div><div class="tx"><b>${esc(w.h)}</b> ${esc(rnd(CAPS.ig))}</div><div class="tx mu">${ri(4,400)} yorumun tümünü gör</div><div class="tx mu sm">${ago()} önce</div></article>`}
+ case 'reel':return `<div class="rl">${pic()}<div class="rside">${av(w,'lg')}<span>${ico('heart')}${num(ri(1000,2400000))}</span><span>${ico('com')}${num(ri(40,30000))}</span><span>${ico('book')}${num(ri(100,90000))}</span><span>${ico('send','o')}Paylaş</span></div><div class="rbot"><b>@${esc(w.h)}</b><p>${esc(rnd(CAPS.reel))}</p><small>♫ orijinal ses · ${esc(w.h)}</small></div></div>`;
+ case 'snap':return `<div class="rl">${pic()}<div class="snt">${av(w)}<b>${esc(w.n)}</b><span class="mu">${ri(1,23)} sa</span></div><div class="sbar">Sohbet gönder…</div></div>`;
+ case 'yt':{const d=ri(1,42);return `<div class="yt"><div class="th">${pic()}<span class="dur">${d}:${String(ri(0,59)).padStart(2,'0')}</span></div><div class="ym">${av({n:rnd(CH),c:rnd(AVC)})}<div><b>${esc(rnd(CAPS.yt))}</b><small>${esc(rnd(CH))} · ${num(ri(2000,4000000))} görüntüleme · ${ago()} önce</small></div><span class="dots">⋮</span></div></div>`}
+ case 'tw':return `<div class="tw">${av(w)}<div><div class="tn"><b>${esc(w.n)}</b> <span class="mu">@${esc(w.h)} · ${ago()}</span></div><p>${esc(rnd(CAPS.tw))}</p>${Math.random()<.45?pic():''}<div class="tact"><span>${ico('com')}${num(ri(2,900))}</span><span>${ico('rt')}${num(ri(5,4000))}</span><span>${ico('heart')}${num(ri(20,40000))}</span><span>${ico('bar')}${num(ri(1000,900000))}</span></div></div></div>`;
+ case 'rd':return `<div class="rd"><div class="rh">${av({n:'r',c:rnd(AVC)})}<b>${rnd(SUBS)}</b><span class="mu">· ${ago()}</span><span class="join">Katıl</span></div><b class="rt">${esc(rnd(CAPS.rd))}</b>${pic()}<div class="ract"><span>⇧ ${num(ri(50,40000))} ⇩</span><span>${ico('com')}${num(ri(5,3000))}</span><span>${ico('send')}Paylaş</span></div></div>`;
+ case 'li':return `<div class="li"><div class="who">${av(w,'lg')}<div><b>${esc(w.n)}</b><small>Öğrenci · ${rnd(['1.','2.','3.'])} derece</small><small>${ago()} · 🌐</small></div><span class="join">+ Takip et</span></div><p>${esc(rnd(CAPS.li))}</p>${pic()}<div class="lre">👍❤️👏 ${num(ri(40,9000))} · ${ri(3,300)} yorum</div><div class="lact"><span>👍 Beğen</span><span>💬 Yorum</span><span>↻ Paylaş</span><span>➤ Gönder</span></div></div>`;
+ case 'pin':return `<div class="pn">${pic('','aspect-ratio:100/'+ri(100,180))}<small>${esc(rnd(CAPS.pin))}</small></div>`;
+ case 'nf':{const r=rnd(NROW),top=r.includes('ilk 10'),cont=r.startsWith('İzle');return `<div class="nr"><b>${esc(r)}</b><div class="rw">${Array.from({length:4},(_,i)=>`<div class="po">${pic()}${top?`<em>${i+1}</em>`:''}<b>${esc(rnd(SHOWS))}</b>${cont?`<i style="width:${ri(15,85)}%"></i>`:''}</div>`).join('')}</div></div>`}
+ case 'sp':return `<div class="nr"><b>${esc(rnd(SROW))}</b><div class="rw">${Array.from({length:3},()=>`<div class="sq">${pic()}<small><b>${esc(rnd(PL))}</b>${esc(rnd(ART))}, ${esc(rnd(ART))} ve daha fazlası</small></div>`).join('')}</div></div>`;
+ case 'chat':{const r=Math.random(),body=r<.12?pic():r<.22?`<span class="vn">▶<i></i>0:${ri(5,48)}</span>`:`<span>${esc(rnd(CHAT))}</span>`;return `<div class="msg"><b style="color:${w.c}">${esc(friend())}</b>${body}<small>${clkT()}</small></div>`}
+ case 'live':return `<div class="lc"><b style="color:${rnd(['#ff7f50','#9acd32','#1e90ff','#ff69b4','#daa520','#00ced1','#bf94ff'])}">${esc(w.h)}</b>: ${esc(rnd(LIVE))}</div>`;
+ case 'game':{const c=rnd(GAMEC),g=rnd(GG);return `<div class="gc" style="--g1:${g[0]};--g2:${g[1]}"><span class="ge">${c[0]}</span><div><b>${esc(c[1].replace('{f}',friend()))}</b><small>${c[2]}</small></div><em>${c[3]}</em></div>`}
+ case 'shop':{const p=rnd(PROD),pr=ri(149,2499),dc=ri(20,60);return `<div class="pr"><div class="pim">${pic('prod:'+p[1])}<span class="bd">${rnd(['%'+dc,'Son 2 ürün','Kargo bedava','Çok satan'])}</span><span class="fv">♡</span></div><small>${p[0]}</small><div class="st">★★★★${Math.random()<.5?'★':'☆'} <span>(${num(ri(30,20000))})</span></div><b class="pz">${pr} TL<s>${Math.round(pr/(1-dc/100))} TL</s></b>${Math.random()<.4?`<div class="cnt">⏱ ${ri(1,9)} kişinin sepetinde</div>`:''}</div>`}
+ }}
+function feedTick(g,f,dt){const L=g.L;
+ if(L==='chat'||L==='live'){g.nx-=dt;if(g.nx<=0){g.nx=L==='live'?.35+Math.random()*.5:.8+Math.random()*1.2;f.insertAdjacentHTML('beforeend',post(g.a));while(f.children.length>70)f.children[1].remove();f.scrollTop=f.scrollHeight;if(L==='chat')tone(880,.06,'sine',.015)}
+  if(L==='chat'){const sb=$('apSub');if(sb&&g.t-(g.ty||0)>2.2){g.ty=g.t;const on=Math.random()<.6;sb.classList.toggle('typing',on);sb.textContent=on?friend()+' yazıyor…':friend()+', '+friend()+' ve '+ri(12,40)+' kişi'}}return}
+ if(L==='reel'||L==='snap'){g.nx-=dt;if(g.nx<=0){g.nx=3.2;f.scrollBy({top:f.clientHeight,behavior:'smooth'});const p=$('apProg');if(p){p.style.animation='none';void p.offsetWidth;p.style.animation=''}if(f.scrollHeight-f.scrollTop<f.clientHeight*4)f.insertAdjacentHTML('beforeend',post(g.a)+post(g.a))}return}
+ if(L==='shop'){const t=$('shopT');if(t){t.textContent=['01',String(59-Math.floor(g.t/60)%60).padStart(2,'0'),String(59-Math.floor(g.t)%60).padStart(2,'0')].join(':')}}
+ f.scrollTop+=(L==='nf'||L==='sp'?32:45)*dt;if(f.scrollHeight-f.scrollTop-f.clientHeight<500)f.insertAdjacentHTML('beforeend',post(g.a)+post(g.a))}
 function enterApp(a,r,key){
   G.likes+=r;G.lastOpen=G.ts;
   G.app={a,key,t:0,lost:key?G.per[key].v:5,mv:0};
-  const t=$('apTile');t.style.setProperty('--c',a.c);t.style.color=a.t||'#fff';t.textContent=a.n[0];
-  $('apName').textContent=a.n;$('feed').innerHTML=post(a)+post(a)+post(a)+post(a);$('feed').scrollTop=0;
+  const L=L_OF[a.id]||'ig',f=$('feed');G.app.L=L;G.app.nx=L==='reel'||L==='snap'?3.2:.6;
+  $('app').className='L-'+L+(DARK[L]||a.id==='dc'?' dk':'')+(a.id==='tg'?' tg':'');
+  $('apHd').innerHTML=hdr(a,L);
+  $('apTop').innerHTML=L==='live'?`<div class="stream">${pic('city')}<span class="lv">CANLI</span><span class="vw">👁 ${num(ri(800,40000))}</span></div><div class="stinfo">${av(who(),'lg')}<div><b>${esc(friend())} yayında</b><small>Sadece bir el daha · Just Chatting</small></div><span class="join">Takip et</span></div>`:'';
+  $('app').hidden=false;f.style.setProperty('--fh',f.clientHeight+'px');
+  const n=L==='chat'||L==='live'?8:L==='shop'||L==='pin'?8:4;
+  f.innerHTML=intro(a,L)+Array.from({length:n},()=>post(a)).join('');f.scrollTop=L==='chat'||L==='live'?f.scrollHeight:0;
   $('ex').hidden=true;$('ex').className='ex p0';$('sheet').hidden=true;$('app').style.setProperty('--c',a.c);
   $('apDrain').textContent='−'+fmt(G.app.lost);
   $('app').hidden=false;tone(120,.4,'square',.03);
@@ -506,6 +735,7 @@ function ask(){
   $('sb').innerHTML=G.sc===2&&Math.random()<.5?go+stay:stay+go;$('sheet').hidden=false;
 }
 $('ex').onclick=()=>{if(G&&G.app)ask()};
+$('feed').addEventListener('click',e=>{if(!G||!G.app)return;const p=e.target.closest('.pic,.rl');if(!p)return;const r=p.getBoundingClientRect(),h=document.createElement('span');h.className='hb';h.textContent='❤️';h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';p.appendChild(h);setTimeout(()=>h.remove(),850);G.likes+=5;updHud();tone(660,.12,'sine',.03)});
 $('sb').onclick=e=>{const b=e.target.closest('button');if(!b||!G.app)return;
   if(b.dataset.k==='stay'){$('sheet').hidden=true;G.likes+=ri(20,60);return}
   if(G.sc===2&&!G.app.twice){G.app.twice=true;ask();return}
@@ -518,7 +748,7 @@ function loop(now){
     while(G.ei<ev.length&&ev[G.ei].at<=G.ts)spawn(ev[G.ei++]);
     G.live.slice().forEach(o=>{if(G.ts-o.born>=o.life)resolve(o,'expire')});
     if(G.app){const g=G.app;g.t+=dt;const f=$('feed');
-      if($('sheet').hidden){f.scrollTop+=45*dt;if(f.scrollHeight-f.scrollTop-f.clientHeight<500)f.insertAdjacentHTML('beforeend',post(g.a)+post(g.a))}
+      if($('sheet').hidden)feedTick(g,f,dt);
       const d=(g.key?G.per[g.key].v:6)*.12*dt;g.lost+=d;G.bank-=d;if(g.key)G.per[g.key].eaten+=d;else G.adLost+=d;G.likes+=12*dt;
       $('apDrain').textContent='−'+fmt(g.lost);
       if(g.t>1.4)$('ex').hidden=false;
