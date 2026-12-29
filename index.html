@@ -52,6 +52,7 @@ h1,h2,h3,.big{font-family:Sora,Figtree,sans-serif;line-height:1.05;margin:0}
 #apps button[aria-pressed=true]{color:#fff}
 #apps button[aria-pressed=true] .tile{box-shadow:0 0 0 3px #120d18,0 0 0 5.5px var(--keep)}
 .tile{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font:700 20px Sora,sans-serif;color:#fff;background:var(--c);box-shadow:inset 0 -6px 10px #0003,inset 0 1px 0 #fff3;flex:none}
+.tile.lg{overflow:hidden;box-shadow:inset 0 0 0 .5px #0002}.tile.lg svg{width:100%;height:100%;display:block}
 .tile.sm{width:36px;height:36px;border-radius:10px;font-size:15px}
 #sel{display:grid;gap:10px}
 #sel .row{display:grid;grid-template-columns:36px 1fr auto;gap:4px 12px;align-items:center;background:#1f1729;border-radius:16px;padding:10px 14px}
@@ -457,6 +458,24 @@ const APPS=[
  {id:'x',n:'X',c:'#2e2e2e',k:'s'},{id:'sc',n:'Snapchat',c:'#f2d600',k:'s',t:'#17121c'},{id:'nf',n:'Netflix',c:'#b00610',k:'v'},{id:'sp',n:'Spotify',c:'#1db954',k:'u'},
  {id:'pi',n:'Pinterest',c:'#c8102e',k:'s'},{id:'rd',n:'Reddit',c:'#ff4500',k:'s'},{id:'gm',n:'Mobil oyun',c:'#6b4ce6',k:'g'},{id:'ty',n:'Alışveriş',c:'#f27a1a',k:'b'},
  {id:'tg',n:'Telegram',c:'#2aa3df',k:'m'},{id:'dc',n:'Discord',c:'#5865f2',k:'m'},{id:'lk',n:'LinkedIn',c:'#0a66c2',k:'s'},{id:'tw',n:'Twitch',c:'#9146ff',k:'v'}];
+const LG={
+ ig:['radial-gradient(circle at 30% 107%,#fdf497 0 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)','<rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="5.6" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31" cy="17" r="1.9" fill="#fff"/>'],
+ tt:['#111','<g fill="none" stroke-width="4" stroke-linecap="round"><path d="M27 12v17a6 6 0 1 1-6-6M27 12c1 4 4 6.5 8 7" stroke="#25f4ee" transform="translate(-1.3 -1)"/><path d="M27 12v17a6 6 0 1 1-6-6M27 12c1 4 4 6.5 8 7" stroke="#fe2c55" transform="translate(1.3 1)"/><path d="M27 12v17a6 6 0 1 1-6-6M27 12c1 4 4 6.5 8 7" stroke="#fff"/></g>'],
+ yt:['#fff','<rect x="8" y="14" width="32" height="21" rx="7" fill="#f00"/><path d="M21 19.5v10l8.5-5z" fill="#fff"/>'],
+ wa:['linear-gradient(#5ff27b,#28c04a)','<path d="M24 11a12.5 12.5 0 0 0-10.8 18.8L11.5 37l7.4-1.9A12.5 12.5 0 1 0 24 11z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M19.5 19.5c0 4.5 4.5 9 9 9l2-2-2.6-1.6-1.4 1.2c-1.6-.6-3-2-3.6-3.6l1.2-1.4-1.6-2.6z" fill="#fff"/>'],
+ x:['#000','<path d="M14 13h6.5L34 35h-6.5z" fill="#fff"/><path d="M33.5 13 15 35" stroke="#fff" stroke-width="2.4"/>'],
+ sc:['#fffc00','<path d="M24 11c-5 0-8 3.6-8 8.4v3.2l-2.6.8c.4 1 1.8 1.4 2.8 1.6-1 2.6-3 4.4-5.2 5.2.6 1.2 2.6 1.4 3.6 1.6l.6 2c1.4-.2 3-.6 4.4 0 1.4.6 2.6 2.2 4.4 2.2s3-1.6 4.4-2.2c1.4-.6 3-.2 4.4 0l.6-2c1-.2 3-.4 3.6-1.6-2.2-.8-4.2-2.6-5.2-5.2 1-.2 2.4-.6 2.8-1.6l-2.6-.8v-3.2c0-4.8-3-8.4-8-8.4z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>'],
+ nf:['#000','<path d="M16 11h5.5l5 15V11H32v26h-5.5l-5-15v15H16z" fill="#e50914"/><path d="M16 11h5.5l10.5 26h-5.5z" fill="#b1060f" opacity=".55"/>'],
+ sp:['#121212','<circle cx="24" cy="24" r="14" fill="#1ed760"/><g fill="none" stroke="#121212" stroke-linecap="round"><path d="M16 20c5.5-1.8 11.5-1.2 16.5 1.4" stroke-width="2.8"/><path d="M17 25c4.6-1.4 9.4-.9 13.4 1.2" stroke-width="2.4"/><path d="M18 29.6c3.6-1 7.2-.7 10.3.9" stroke-width="2"/></g>'],
+ pi:['#e60023','<circle cx="24" cy="24" r="13" fill="#fff"/><path d="M24.6 15.5c-5 0-7.6 3.4-7.6 6.4 0 1.8.7 3.3 2.1 3.9.2.1.5 0 .5-.3l.2-.9c.1-.3 0-.4-.2-.7-.4-.5-.7-1.2-.7-2.1 0-2.8 2.1-5.2 5.4-5.2 3 0 4.6 1.8 4.6 4.2 0 3.2-1.4 5.8-3.5 5.8-1.1 0-2-1-1.7-2.1.3-1.4 1-3 1-4 0-.9-.5-1.7-1.6-1.7-1.2 0-2.2 1.3-2.2 3 0 1.1.4 1.8.4 1.8L20 31.4c-.4 1.6-.1 3.6 0 3.8h.2c.1-.1 1.4-1.8 1.8-3.4l.7-2.7c.4.7 1.4 1.3 2.5 1.3 3.3 0 5.6-3 5.6-7.1 0-3.1-2.6-6-6.2-6z" fill="#e60023"/>'],
+ rd:['#ff4500','<ellipse cx="24" cy="27" rx="11" ry="7.5" fill="#fff"/><circle cx="33.5" cy="22" r="2.6" fill="#fff"/><circle cx="14.5" cy="22" r="2.6" fill="#fff"/><circle cx="30" cy="13" r="2.2" fill="#fff"/><path d="M24 19.5l1.8-7 4.2 1" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="20" cy="26" r="1.8" fill="#ff4500"/><circle cx="28" cy="26" r="1.8" fill="#ff4500"/><path d="M20.5 30c2 1.4 5 1.4 7 0" fill="none" stroke="#ff4500" stroke-width="1.4" stroke-linecap="round"/>'],
+ gm:['linear-gradient(#8b6cff,#5a3ad6)','<path d="M15 18h18a6 6 0 0 1 5.8 4.6l1.6 7.4a3.6 3.6 0 0 1-6.2 3.1L31 30H17l-3.2 3.1a3.6 3.6 0 0 1-6.2-3.1l1.6-7.4A6 6 0 0 1 15 18z" fill="#fff"/><path d="M16 22v5M13.5 24.5h5" stroke="#5a3ad6" stroke-width="2.2" stroke-linecap="round"/><circle cx="31" cy="23" r="1.6" fill="#5a3ad6"/><circle cx="34" cy="26" r="1.6" fill="#5a3ad6"/>'],
+ ty:['linear-gradient(#ff9a3c,#f27a1a)','<path d="M14 19h20l-1.6 17H15.6z" fill="#fff"/><path d="M19 22v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'],
+ tg:['linear-gradient(#37bbfe,#007dbb)','<path d="M11 23.5 35 14l-4 21-7.5-5.5-3.5 3.5-.6-5.6L31 18l-13.5 9z" fill="#fff"/>'],
+ dc:['#5865f2','<path d="M17 15.5c2-.9 4-1.4 5.5-1.5l.7 1.4c.5-.1 1.1-.1 1.6 0l.7-1.4c1.5.1 3.5.6 5.5 1.5 3.3 4.8 4.3 9.6 3.8 14.3-2.4 1.8-4.6 2.8-6.8 3.4l-1.4-2.4c.8-.3 1.5-.7 2.2-1.1-3.7 1.7-7.9 1.7-11.6 0 .7.4 1.4.8 2.2 1.1l-1.4 2.4c-2.2-.6-4.4-1.6-6.8-3.4-.5-4.7.5-9.5 3.8-14.3z" fill="#fff"/><ellipse cx="20" cy="24.5" rx="2.2" ry="2.5" fill="#5865f2"/><ellipse cx="28" cy="24.5" rx="2.2" ry="2.5" fill="#5865f2"/>'],
+ lk:['#0a66c2','<rect x="13" y="20" width="5" height="15" fill="#fff"/><circle cx="15.5" cy="15" r="3" fill="#fff"/><path d="M21.5 20h4.8v2.1c.8-1.4 2.4-2.5 4.9-2.5 4 0 5 2.6 5 6V35h-5v-8c0-1.8-.4-3-2.1-3-1.9 0-2.6 1.4-2.6 3.2V35h-5z" fill="#fff"/>'],
+ tw:['#9146ff','<path d="M15 12h20v14l-6 6h-5l-3.5 3.5V32H15z" fill="#fff"/><path d="M23 18v6M29 18v6" stroke="#9146ff" stroke-width="2.6"/>']};
+const tile=(a,c)=>{const l=LG[a.id];return l?`<span class="tile lg${c?' '+c:''}" style="background:${l[0]}" aria-hidden="true"><svg viewBox="0 0 48 48">${l[1]}</svg></span>`:`<span class="tile${c?' '+c:''}" style="--c:${a.c};color:${a.t||'#fff'}">${esc(a.n[0])}</span>`};
 const A=Object.fromEntries(APPS.map(a=>[a.id,a]));
 const FR=['Deniz','Ece','Mert','Zeynep','Can','Elif','Arda','Selin','Kerem','Defne'];
 const TPL={
@@ -520,8 +539,8 @@ let st={nick:'',sel:[],fr:''},wpURL=null;
 const save=()=>{try{localStorage.setItem('gerial',JSON.stringify(st))}catch(e){}};
 function renderReg(){
   $('nick').value=st.nick;$('frs').value=st.fr;
-  $('apps').innerHTML=APPS.map(a=>`<button type="button" data-id="${a.id}" aria-pressed="${st.sel.some(s=>s.id===a.id)}"><span class="tile" style="--c:${a.c};color:${a.t||'#fff'}">${a.n[0]}</span>${a.n}</button>`).join('');
-  $('sel').innerHTML=st.sel.length?st.sel.map(s=>{const a=A[s.id];return `<div class="row"><span class="tile sm" style="--c:${a.c};color:${a.t||'#fff'}">${a.n[0]}</span><b>${a.n}</b><output id="o_${a.id}">${hrs(s.h)}</output><input type="range" id="h_${a.id}" data-id="${a.id}" min="0.5" max="8" step="0.5" value="${s.h}" aria-label="${a.n} günlük saat"></div>`}).join(''):'<div class="empty">Yukarıdan en az 3 uygulama seç.</div>';
+  $('apps').innerHTML=APPS.map(a=>`<button type="button" data-id="${a.id}" aria-pressed="${st.sel.some(s=>s.id===a.id)}">${tile(a)}${a.n}</button>`).join('');
+  $('sel').innerHTML=st.sel.length?st.sel.map(s=>{const a=A[s.id];return `<div class="row">${tile(a,'sm')}<b>${a.n}</b><output id="o_${a.id}">${hrs(s.h)}</output><input type="range" id="h_${a.id}" data-id="${a.id}" min="0.5" max="8" step="0.5" value="${s.h}" aria-label="${a.n} günlük saat"></div>`}).join(''):'<div class="empty">Yukarıdan en az 3 uygulama seç.</div>';
   $('cnt').textContent=`(${st.sel.length}/4)`;
   $('go').disabled=st.sel.length<3;
 }
@@ -587,7 +606,7 @@ function spawn(e){
     const txt=rnd(TPL[a.k][lvl]).replace('{f}',friend()).replace('{u}',st.nick.trim()||'Hey');
     o.cd=lvl>0&&Math.random()<.4;if(o.cd)o.life*=.75;
     o.r=lvl===0?ri(30,120):lvl===1?ri(80,260):ri(150,600);
-    el.innerHTML=`<span class="tile sm" style="--c:${a.c};color:${a.t||'#fff'}">${a.n[0]}</span><div><div class="t"><b>${esc(a.n)}</b><i>${o.cd?'kayboluyor':'şimdi'}</i></div><p>${esc(txt)}</p></div><button class="x" type="button" aria-label="Kapat">✕</button>${o.cd?`<span class="cd" style="animation-duration:${o.life}s"></span>`:''}`;
+    el.innerHTML=`${tile(a,'sm')}<div><div class="t"><b>${esc(a.n)}</b><i>${o.cd?'kayboluyor':'şimdi'}</i></div><p>${esc(txt)}</p></div><button class="x" type="button" aria-label="Kapat">✕</button>${o.cd?`<span class="cd" style="animation-duration:${o.life}s"></span>`:''}`;
   }
   o.el=el;bind(o);
   $('nl').prepend(el);G.live.push(o);ding();
@@ -671,7 +690,7 @@ const GAMEC=[['🎁','Günlük sandık hazır','Açmadan çıkarsan ödül kaybo
 const GG=[['#ff6b6b','#c0392b'],['#6c5ce7','#341f97'],['#00b894','#006b56'],['#fd9644','#c0392b'],['#45aaf2','#2d3a9e']];
 const PROD=[['Kablosuz kulaklık','🎧'],['Oversize sweatshirt','👕'],['Termos bardak','🥤'],['Spor ayakkabı','👟'],['Masa lambası','💡'],['Telefon kılıfı','📱'],['Sırt çantası','🎒'],['Akıllı saat','⌚'],['Güneş gözlüğü','🕶️'],['Mini hoparlör','🔊']];
 const clkT=()=>$('clk').textContent;
-function hdr(a,L){const D='<span class="drain" id="apDrain"></span>',T=`<span class="tile sm" style="--c:${a.c};color:${a.t||'#fff'}">${esc(a.n[0])}</span>`;
+function hdr(a,L){const D='<span class="drain" id="apDrain"></span>',T=tile(a,'sm');
  if(L==='ig')return `<b class="wm">${esc(a.n)}</b>${D}`;
  if(L==='reel')return `<span class="tabs"><span>Takip</span><b>Sana Özel</b></span>${D}<i class="prog" id="apProg"></i>`;
  if(L==='snap')return `${T}<b>Hikâyeler</b>${D}<i class="prog" id="apProg"></i>`;
@@ -788,7 +807,7 @@ function finish(){
    <div class="big${G.bank<0?' neg':''}">${fmt(G.bank)}</div>
    <div class="k">Günde ${fmt(tot)} veriyorsun. Bunun ${fmt(kept)}'sını geri aldın, ${fmt(eaten)}'sı uygulamalara gitti.</div>
    <h3>Hangi uygulama ne kadar yedi?</h3>
-   <div class="ab">${ps.map(({a,p})=>`<div class="r"><span class="tile sm" style="--c:${a.c};color:${a.t||'#fff'}">${a.n[0]}</span><div class="tx"><b>${a.n}</b><span>${p.eaten>0?fmt(p.eaten)+' yedi':'hiç yiyemedi'}</span></div><div class="bars"><i class="kp" style="width:${p.kept/Math.max(p.min,p.kept+p.eaten)*100}%"></i><i class="et" style="width:${p.eaten/Math.max(p.min,p.kept+p.eaten)*100}%"></i></div></div>`).join('')}</div>
+   <div class="ab">${ps.map(({a,p})=>`<div class="r">${tile(a,'sm')}<div class="tx"><b>${a.n}</b><span>${p.eaten>0?fmt(p.eaten)+' yedi':'hiç yiyemedi'}</span></div><div class="bars"><i class="kp" style="width:${p.kept/Math.max(p.min,p.kept+p.eaten)*100}%"></i><i class="et" style="width:${p.eaten/Math.max(p.min,p.kept+p.eaten)*100}%"></i></div></div>`).join('')}</div>
    <div class="key"><span><i style="background:var(--keep)"></i>Geri aldığın</span><span><i style="background:var(--acc)"></i>Uygulamaya giden</span></div>
    <h3>Gün boyunca</h3>
    <div class="stats"><div><b>${Math.round(G.likes).toLocaleString('tr-TR')}</b><span>beğeni, hiçbir şeye dönüşmedi</span></div><div><b>${G.opened}</b><span>bildirime dokundun</span></div><div><b>${G.impOk}/${G.impN}</b><span>önemli bildirimi yakaladın</span></div><div><b>${G.fakeOk}/${G.fakeN}</b><span>reklamın kılığını fark ettin</span></div></div>
